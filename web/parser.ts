@@ -61,6 +61,9 @@ function extractTikTokCombinedSections(data: any, platform: Platform): ParsedSec
     activity?.Following?.['Following List'] ||
     profile?.['Following List']?.Following ||
     profile?.['Following List']?.List ||
+    // Formato 2026: "Profile And Settings" > "Following" > "Following"
+    profile?.Following?.Following ||
+    profile?.Following?.List ||
     data?.['Following List']?.Following ||
     data?.['Following List']?.List ||
     data?.Following?.['Following List'];
@@ -70,6 +73,9 @@ function extractTikTokCombinedSections(data: any, platform: Platform): ParsedSec
     activity?.Follower?.FansList ||
     profile?.['Follower List']?.FansList ||
     profile?.['Follower List']?.List ||
+    // Formato 2026: "Profile And Settings" > "Follower" > "FansList"
+    profile?.Follower?.FansList ||
+    profile?.Follower?.List ||
     data?.['Follower List']?.FansList ||
     data?.['Follower List']?.List ||
     data?.Follower?.FansList;

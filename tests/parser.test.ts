@@ -129,3 +129,17 @@ test('Public web analyzer mode activates on public domains and ?mode=web overrid
   assert.equal(detectPublicWebMode('www.davidcevallos.me', ''), true);
   assert.equal(detectPublicWebMode('davidcevallos15.github.io', '?mode=local'), false);
 });
+
+test('TikTok 2026 export: lists under "Profile And Settings" > Following/Follower', () => {
+  const data = JSON.stringify({
+    'Profile And Settings': {
+      Follower: { App: 0, IsFastLane: false, FansList: [{ Date: '2026-01-01', UserName: 'alice' }] },
+      Following: { App: 0, IsFastLane: false, Following: [{ Date: '2026-01-01', UserName: 'alice' }, { Date: '2026-01-02', UserName: 'bob' }] },
+    },
+  });
+  const sections = parseExportSections(data, 'user_data_tiktok.json', 'tiktok');
+  const merged = mergeFiles(blankLists(), sections.map(s => ({ ...s, name: 'user_data_tiktok.json' })));
+  assert.equal(merged.following.size, 2);
+  assert.equal(merged.following.get('alice')?.followsYou, true);
+  assert.equal(merged.following.get('bob')?.followsYou, false);
+});
